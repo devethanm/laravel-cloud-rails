@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <title><%= @tab == :home ? @site["title"] : "#{@tab.to_s.capitalize} · #{@site["title"]}" %></title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="description" content="<%= @site["tagline"] %>">
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+    <link rel="icon" href="/icon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="/demo.css">
+    <%= javascript_importmap_tags %>
+  </head>
+  <body style="--accent: <%= @site["accent"] %>; --on-accent: <%= @site["on_accent"] %>">
+    <main class="wrap">
+      <header class="bar">
+        <a class="brand" href="/"><img src="/icon.svg" alt=""><%= @site["repo"] %></a>
+        <nav class="tabs">
+          <a href="/" <%= "aria-current=page" if @tab == :home %>>Home</a>
+          <a href="/performance" <%= "aria-current=page" if @tab == :performance %>>Performance</a>
+          <a href="/resources" <%= "aria-current=page" if @tab == :resources %>>Resources</a>
+        </nav>
+      </header>
+
+      <%= yield %>
+
+      <footer class="foot">
+        <span><%= ENV.fetch("LARAVEL_CLOUD_ENV_NAME", "local") %>@<%= ENV.fetch("LARAVEL_CLOUD_COMMIT_SHA", "local")[0, 7] %> · <%= Socket.gethostname %></span>
+        <a href="<%= @site["repo_url"] %>">source on GitHub</a>
+      </footer>
+    </main>
+  </body>
+</html>

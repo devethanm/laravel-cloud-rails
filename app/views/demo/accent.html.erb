@@ -1,0 +1,15 @@
+<%= turbo_frame_tag "accent" do %>
+  <div class="panel-body">
+    <pre><%= @sql %></pre>
+    <dl class="kv" style="margin-top:12px">
+      <% if @minutes.any? %>
+        <% @minutes.each do |minute, count| %><dt><%= minute.strftime("%H:%M") %></dt><dd><%= count %> visits</dd><% end %>
+      <% else %>
+        <dt>no rows</dt><dd>—</dd>
+      <% end %>
+      <dt>query time</dt><dd><%= @query_ms %> ms</dd>
+      <dt>frame rendered</dt><dd><%= @rendered_at.strftime("%H:%M:%S.%L") %> UTC</dd>
+    </dl>
+    <p style="margin-top:12px; font-size:13px"><%= link_to "Reload just this frame", demo_accent_path %></p>
+  </div>
+<% end %>

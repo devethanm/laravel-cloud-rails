@@ -1,0 +1,32 @@
+<% s = @status; t = s[:timings_ms] %>
+<div class="head">
+  <h1>Performance</h1>
+  <div class="meta"><span>measured on this request</span><span>ruby <b><%= s[:runtime_version] %></b></span><span>rails <b><%= s[:framework_version] %></b></span></div>
+</div>
+
+<section class="grid">
+  <div class="stat"><div class="label">request</div><div class="value"><%= t[:request] %><span class="unit">ms</span></div></div>
+  <div class="stat"><div class="label">db round trip</div><% if t[:db] %><div class="value"><%= t[:db] %><span class="unit">ms</span></div><% else %><div class="value off"><%= s[:database] %></div><% end %></div>
+  <div class="stat"><div class="label">cache round trip</div><% if t[:cache] %><div class="value"><%= t[:cache] %><span class="unit">ms</span></div><% else %><div class="value off"><%= s[:cache] %></div><% end %></div>
+  <div class="stat"><div class="label">memory (rss)</div><div class="value"><%= s[:memory_rss_mb] %><span class="unit">MB</span></div></div>
+  <div class="stat"><div class="label">worker uptime</div><div class="value"><%= s[:uptime_s] %><span class="unit">s</span></div></div>
+  <div class="stat"><div class="label">visits</div><% if s[:visits] %><div class="value"><%= s[:visits] %></div><% else %><div class="value off">needs a database</div><% end %></div>
+</section>
+
+<section class="panel">
+  <div class="panel-head">
+    <span class="label">Turbo Frames</span>
+    <span class="note">this panel loads itself after the page, no hand-written JavaScript</span>
+  </div>
+  <% if s[:database] == "attached" %>
+    <%= turbo_frame_tag "accent", src: demo_accent_path, loading: :lazy do %>
+      <div class="panel-body"><pre>loading frame…</pre></div>
+    <% end %>
+  <% else %>
+    <div class="panel-body"><p>Attach a database to see visits per minute, loaded lazily by a Turbo Frame.</p></div>
+  <% end %>
+</section>
+
+<% if s[:errors] %>
+  <section class="panel"><div class="panel-head"><span class="label">errors</span></div><div class="panel-body"><pre><%= s[:errors].join("\n") %></pre></div></section>
+<% end %>
